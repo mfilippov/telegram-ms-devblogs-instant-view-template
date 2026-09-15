@@ -1,9 +1,12 @@
 ~version: "2.1"
-?exists: //article//div[has-class("entry-content")]
 
-title: //article//h1[1]
-title: //header//h1[1]
-title: //meta[@property="og:title"]/@content
+# Resolve the title even if the article layout differs in Telegram's HTML.
+title: (//article//h1[normalize-space(.) != ""])[1]
+title: (//h1[normalize-space(.) != ""])[1]
+title: //meta[@property="og:title"]/@content[normalize-space(.) != ""]
+title: //head/title[normalize-space(.) != ""]
+
+?exists: //article//div[has-class("entry-content")]
 
 author: //a[@data-bi-id="post_page_body_author_top_name"]
 author: //div[has-class("post-detail-avatar-section")]//p
@@ -20,9 +23,14 @@ author: //div[has-class("post-detail-avatar-section")]//p
 @set_attr(srcset, @data-srcset): //article//img[normalize-space(@data-srcset) != ""]
 @remove: //article//img[starts-with(@src, "data:image/") and not(normalize-space(@srcset))]
 
+# Lift media wrappers before their contents; keep ordinary inline spans intact.
+@split_parent: //article//p//span[.//img or .//video or .//iframe]
 @split_parent: //article//p//video
-@split_parent: //article//p//span
+# Keep a figure's image and caption together when lifting it out of a paragraph.
+@split_parent: //article//p/figure
 @split_parent: //article//a//img
+# Unwrap bold images before lifting them out of the heading itself.
+@split_parent: //article//h2//strong/img
 @split_parent: //article//h2//img
 @split_parent: //article//h3//img
 @split_parent: //article//p//em//img

@@ -1,0 +1,11 @@
+[project]
+name = "telegram-ms-dev-blog-template"
+version = "0.1.0"
+description = "Local checks for Microsoft DevBlogs Telegram Instant View templates"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = ["lxml>=5.3,<7"]
+
+[tool.uv]
+package = false
