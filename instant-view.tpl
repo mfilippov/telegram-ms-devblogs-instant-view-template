@@ -1,0 +1,35 @@
+~version: "2.1"
+?exists: //article//div[has-class("entry-content")]
+
+title: //article//h1[1]
+title: //header//h1[1]
+title: //meta[@property="og:title"]/@content
+
+author: //a[@data-bi-id="post_page_body_author_top_name"]
+author: //div[has-class("post-detail-avatar-section")]//p
+
+@remove: //div[has-class("author-header")]
+@remove: //div[has-class("entry-meta")]
+@remove: //div[has-class("social-icon-bar-mobile")]
+@remove: //div[has-class("postdetail-author-info")]
+@remove: //img[has-class("emoji")]
+@remove: //footer
+
+# Keep regular image URLs when lazy-loading attributes are absent.
+@set_attr(src, @data-src): //article//img[normalize-space(@data-src) != ""]
+@set_attr(srcset, @data-srcset): //article//img[normalize-space(@data-srcset) != ""]
+@remove: //article//img[starts-with(@src, "data:image/") and not(normalize-space(@srcset))]
+
+@split_parent: //article//p//video
+@split_parent: //article//p//span
+@split_parent: //article//a//img
+@split_parent: //article//h2//img
+@split_parent: //article//h3//img
+@split_parent: //article//p//em//img
+@split_parent: //article//p//iframe
+@split_parent: //article//p//figure//a//img
+@split_parent: //article//p//figure//img
+@split_parent: //article//p//img
+
+# Exclude surrounding author panels, reactions and related articles.
+body: //article//div[has-class("entry-content")]
