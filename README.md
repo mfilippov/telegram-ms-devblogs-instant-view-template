@@ -4,7 +4,12 @@ A [Telegram Instant View](https://instantview.telegram.org/) template for Micros
 
 ## Use the template
 
-Copy [`instant-view.tpl`](instant-view.tpl) into Telegram's Instant View editor, open an article, and review the generated preview.
+Copy the template for the target domain into Telegram's Instant View editor, open an article, and review the generated preview:
+
+- [`instant-view.tpl`](instant-view.tpl): `devblogs.microsoft.com` articles.
+- [`vscode.tpl`](vscode.tpl): `code.visualstudio.com` release notes, including Insiders.
+
+Use the original `code.visualstudio.com/updates/…` link for VS Code releases. A template cannot repair a missing DevBlogs page. Each domain needs its own template and Telegram-generated Instant View link.
 
 ## Check a page locally
 
@@ -13,6 +18,7 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run 
 ```sh
 uv sync --locked
 uv run python iv_test.py --url "https://devblogs.microsoft.com/dotnet/dotnet-apphost-improvements/"
+uv run python iv_test.py --template vscode.tpl --url "https://code.visualstudio.com/updates/v1_138/"
 ```
 
 The checker reports missing content and unsupported nesting, such as an image inside a heading. Add `--trace` to see which rules matched.
@@ -27,7 +33,7 @@ Fast, offline tests use small synthetic Lorem ipsum examples:
 uv run --offline python -m unittest discover -s tests -v
 ```
 
-Live checks fetch the URLs in `DEFAULT_PAGES` in [`iv_suite.py`](iv_suite.py) and verify that processing produces no errors:
+Live checks fetch the DevBlogs URLs in `DEFAULT_PAGES` in [`iv_suite.py`](iv_suite.py) and the VS Code releases listed in [`tests/live/test_live_pages.py`](tests/live/test_live_pages.py), using each domain's template:
 
 ```sh
 uv run python -m unittest discover -s tests/live -v
