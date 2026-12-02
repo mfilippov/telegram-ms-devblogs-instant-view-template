@@ -93,6 +93,22 @@ class TemplateTests(unittest.TestCase):
         self.assertEqual(len(body.xpath('./figure[img and figcaption]')), 1)
         self.assertFalse(body.xpath('.//p//figure'))
 
+    def test_template_unwraps_table_from_figure(self):
+        source = '''
+            <h1>Title</h1>
+            <article><div class="entry-content"><p>Lorem</p><figure class="wp-block-table">
+              <table><tbody><tr><td>Ipsum</td></tr></tbody></table>
+            </figure><p>Dolor</p></div></article>
+        '''
+        engine = Engine(TEMPLATE, source).run()
+        report = engine.report()
+        self.assertTrue(report['ok'], report['errors'])
+        self.assertFalse(report['warnings'], report['warnings'])
+        body = engine.properties['body']
+        self.assertEqual(len(body.xpath('./table')), 1)
+        self.assertFalse(body.xpath('.//figure'))
+        self.assertIn('Ipsum', node_text(body))
+
     def test_template_media_wrappers(self):
         cases = [
             ('p', '<video src="https://example.com/lorem.mp4"></video>', 'video'),

@@ -18,6 +18,10 @@ def validate_structure(root):
         if node.tag in MEDIA_BLOCKS:
             # Report the outer incompatible block once, not every descendant image.
             for parent in node.iterancestors():
+                if node.tag == 'table' and parent.tag == 'figure':
+                    markup = etree.tostring(node, encoding='unicode', with_tail=False)
+                    errors.append(f'Element <table> is not supported in <figure>: {markup}')
+                    break
                 if parent.tag in MEDIA_BLOCKS:
                     break
                 if parent.tag in RICH_CONTAINERS:

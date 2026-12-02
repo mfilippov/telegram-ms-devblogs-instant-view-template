@@ -40,6 +40,12 @@ class StructureTests(unittest.TestCase):
         self.assertFalse(errors)
         self.assertIn('text normalization', warnings[0])
 
+    def test_table_inside_figure_is_rejected(self):
+        root = html.fromstring('<article><figure><table><tr><td>Lorem</td></tr></table></figure></article>')
+        errors, _ = validate_structure(root)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('Element <table> is not supported in <figure>', errors[0])
+
     def test_caption_without_image_warns(self):
         errors, warnings = validate_structure(html.fromstring('<article><figure><figcaption>Orphan</figcaption></figure></article>'))
         self.assertFalse(errors)

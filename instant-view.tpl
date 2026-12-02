@@ -39,5 +39,9 @@ author: //div[has-class("post-detail-avatar-section")]//p
 @split_parent: //article//p//figure//img
 @split_parent: //article//p//img
 
+# WordPress wraps tables in <figure class="wp-block-table">; a figure may hold media only.
+@split_parent: //article//figure/table
+@remove: //article//figure[not(.//img or .//video or .//iframe or .//audio) and not(normalize-space(.))]
+
 # Exclude surrounding author panels, reactions and related articles.
 body: //article//div[has-class("entry-content")]
